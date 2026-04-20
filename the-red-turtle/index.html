@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Red Turtle — Classic American Cuisine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:wght@400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            color: #f5f0e8;
+            background: #0a0a0a;
+            overflow-x: hidden;
+            filter: url(#grain);
+        }
+
+        /* Grain Texture SVG Filter */
+        svg {
+            display: none;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .tracking-widest {
+            letter-spacing: 0.2em;
+        }
+
+        /* Header / Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            pointer-events: none;
+        }
+
+        .logo {
+            font-size: 0.65rem;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #f5f0e8;
+            pointer-events: auto;
+        }
+
+        .menu-trigger {
+            font-size: 0.7rem;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #f5f0e8;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: color 0.3s ease;
+        }
+
+        .menu-trigger:hover {
+            color: #c0392b;
+        }
+
+        .menu-trigger.open {
+            color: #c0392b;
+        }
+
+        /* Fullscreen Navigation Overlay */
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .nav-item {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 0.08em;
+            color: #f5f0e8;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: color 0.3s ease;
+        }
+
+        .nav-overlay.active .nav-item {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-item:nth-child(1) { animation-delay: 0.1s; }
+        .nav-item:nth-child(2) { animation-delay: 0.2s; }
+        .nav-item:nth-child(3) { animation-delay: 0.3s; }
+        .nav-item:nth-child(4) { animation-delay: 0.4s; }
+        .nav-item:nth-child(5) { animation-delay: 0.5s; }
+
+        .nav-item:hover {
+            color: #c0392b;
+        }
+
+        /* Close Button */
+        .nav-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: #f5f0e8;
+            cursor: pointer;
+            font-weight: 300;
+        }
+
+        /* Section 1: The Statement */
+        section#statement {
+            height: 100vh;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .statement-line {
+            width: 60%;
+            height: 2px;
+            background: #8B1A1A;
+            margin-bottom: 0;
+            opacity: 1;
+        }
+
+        .statement-title {
+            font-size: 12vw;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            margin-top: -0.2em;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        .statement-subtitle {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: #c9a84c;
+            margin-top: 1.5rem;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+            animation-delay: 1s;
+        }
+
+        .statement-location {
+            position: absolute;
+            bottom: 4rem;
+            font-size: 0.65rem;
+            font-family: 'DM Mono', monospace;
+            letter-spacing: 0.15em;
+            color: #666;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #666;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Section 2: Concepto */
+        section#concepto {
+            min-height: 100vh;
+            background: #0a0a0a;
+            display: grid;
+            grid-template-columns: 55% 45%;
+            align-items: center;
+            padding: 6rem 4rem;
+            gap: 4rem;
+            position: relative;
+        }
+
+        .concepto-left {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            border-left: 3px solid #8B1A1A;
+            padding-left: 3rem;
+        }
+
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: #c0392b;
+            text-transform: uppercase;
+        }
+
+        .concepto-left h2 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            color: #f5f0e8;
+        }
+
+        .concepto-left p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #bbb;
+        }
+
+        .concepto-right {
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .concepto-right img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Section 3: Carta Horizontal Scroll */
+        section#carta {
+            padding: 4rem 4rem 0;
+            background: #0a0a0a;
+        }
+
+        .carta-header {
+            margin-bottom: 2rem;
+        }
+
+        .scroll-container {
+            width: 100%;
+            overflow-x: scroll;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            display: flex;
+            gap: 0;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .scroll-container::-webkit-scrollbar-track {
+            background: #1a1410;
+        }
+
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #8B1A1A;
+            border-radius: 2px;
+        }
+
+        .dish-card {
+            min-width: 100vw;
+            height: 80vh;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 3rem;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+        }
+
+        .dish-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
+            z-index: 1;
+        }
+
+        .dish-info {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .dish-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .dish-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: #f5f0e8;
+            letter-spacing: 0.05em;
+        }
+
+        .dish-price {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: #c9a84c;
+            letter-spacing: 0.1em;
+        }
+
+        .dish-arrow {
+            font-size: 1.5rem;
+            color: #c0392b;
+        }
+
+        .scroll-hint {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: #666;
+            letter-spacing: 0.15em;
+            text-align: center;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 2s;
+        }
+
+        .scroll-hint.hidden {
+            display: none;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            height: 2px;
+            background: #1a1410;
+            width: 100%;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #8B1A1A;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* Section 4: Atmósfera */
+        section#atmosfera {
+            min-height: 100vh;
+            background: #0a0a0a;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 4rem;
+            padding-bottom: 8rem;
+        }
+
+        .slideshow-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 70%, transparent 0%, rgba(0,0,0,0.3) 100%);
+            z-index: 2;
+        }
+
+        .slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            font-size: 3rem;
+            color: rgba(245, 240, 232, 0.3);
+            cursor: pointer;
+            transition: color 0.3s ease;
+            user-select: none;
+        }
+
+        .slide-nav:hover {
+            color: rgba(245, 240, 232, 0.8);
+        }
+
+        .slide-nav.prev {
+            left: 3rem;
+        }
+
+        .slide-nav.next {
+            right: 3rem;
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 2rem;
+            right: 3rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.8rem;
+            color: #666;
+            z-index: 10;
+        }
+
+        /* Section 5: Reservas */
+        section#reservas {
+            min-height: 100vh;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            text-align: center;
+            gap: 2rem;
+        }
+
+        .reservas-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: #c0392b;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+
+        .phone-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 8vw;
+            color: #f5f0e8;
+            letter-spacing: 0.05em;
+            line-height: 1;
+        }
+
+        .reservas-lines {
+            width: 300px;
+            height: 2px;
+            background: #8B1A1A;
+            margin: 2rem 0;
+        }
+
+        .reservas-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .whatsapp-info {
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        .whatsapp-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .hours {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: #666;
+            letter-spacing: 0.1em;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 3rem;
+            right: 3rem;
+            width: 60px;
+            height: 60px;
+            background: #8B1A1A;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 500;
+            transition: background 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 20px rgba(139, 26, 26, 0.4);
+        }
+
+        .whatsapp-btn:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .whatsapp-btn svg {
+            width: 30px;
+            height: 30px;
+            fill: #f5f0e8;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            section#concepto {
+                grid-template-columns: 1fr;
+                padding: 3rem 1.5rem;
+            }
+
+            .concepto-left {
+                padding-left: 1.5rem;
+            }
+
+            .concepto-left h2 {
+                font-size: 1.8rem;
+            }
+
+            .concepto-right img {
+                height: 400px;
+            }
+
+            .statement-title {
+                font-size: 8vw;
+            }
+
+            .nav-item {
+                font-size: 2.5rem;
+            }
+
+            section#reservas {
+                padding: 2rem;
+            }
+
+            .phone-number {
+                font-size: 6vw;
+            }
+
+            .whatsapp-btn {
+                bottom: 2rem;
+                right: 2rem;
+                width: 50px;
+                height: 50px;
+            }
+
+            .slide-nav {
+                font-size: 2rem;
+            }
+
+            .slide-nav.prev {
+                left: 1rem;
+            }
+
+            .slide-nav.next {
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SVG Grain Texture Filter -->
+    <svg style="display: none;">
+        <defs>
+            <filter id="grain">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="2" />
+                <feDisplacementMap in="SourceGraphic" scale="0.5" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">THE RED TURTLE</div>
+        <div class="menu-trigger tracking-widest" id="menuTrigger">MENU</div>
+    </header>
+
+    <!-- Navigation Overlay -->
+    <div class="nav-overlay" id="navOverlay">
+        <div class="nav-close" id="navClose">✕</div>
+        <nav class="nav-menu">
+            <div class="nav-item" data-target="concepto">CONCEPTO</div>
+            <div class="nav-item" data-target="carta">CARTA</div>
+            <div class="nav-item" data-target="atmosfera">ATMÓSFERA</div>
+            <div class="nav-item" data-target="reservas">RESERVAS</div>
+            <div class="nav-item" data-target="ubicacion">UBICACIÓN</div>
+        </nav>
+    </div>
+
+    <!-- Section 1: The Statement -->
+    <section id="statement">
+        <div class="statement-line"></div>
+        <h1 class="statement-title">THE RED TURTLE</h1>
+        <p class="statement-subtitle">LA PERFECCIÓN DE LO CLÁSICO</p>
+        <div class="statement-location">Calle 106 · Bogotá · 2026</div>
+        <div class="scroll-indicator">︿</div>
+    </section>
+
+    <!-- Section 2: Concepto -->
+    <section id="concepto">
+        <div class="concepto-left">
+            <div class="section-label">01 / CONCEPTO</div>
+            <h2>Lo clásico no necesita reinventarse. Solo perfeccionarse.</h2>
+            <p>En The Red Turtle, nos dedicamos a destilar la esencia pura de la cocina americana clásica. Cada plato es una declaración de intención: respeto por los ingredientes, precisión en la técnica, y la audacia de mantener la simplicidad como nuestro acto más revolucionario.</p>
+            <p>Ubicado en el corazón de Bogotá, somos el refugio de quienes comprenden que lo verdaderamente lujoso reside en la excelencia sin pretensiones. Lo clásico, llevado a su máxima expresión.</p>
+        </div>
+        <div class="concepto-right">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Fine Dining">
+        </div>
+    </section>
+
+    <!-- Section 3: Carta -->
+    <section id="carta">
+        <div class="carta-header">
+            <div class="section-label">02 / CARTA</div>
+        </div>
+        <div class="scroll-hint" id="scrollHint">← DESLIZA →</div>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="scroll-container" id="scrollContainer">
+            <div class="dish-card" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=80')">
+                <div class="dish-info">
+                    <div class="dish-details">
+                        <div class="dish-name">The Classic Smash Burger</div>
+                        <div class="dish-price">$38,000 COP</div>
+                    </div>
+                    <div class="dish-arrow">→</div>
+                </div>
+            </div>
+            <div class="dish-card" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80')">
+                <div class="dish-info">
+                    <div class="dish-details">
+                        <div class="dish-name">Tomahawk Steak</div>
+                        <div class="dish-price">$125,000 COP</div>
+                    </div>
+                    <div class="dish-arrow">→</div>
+                </div>
+            </div>
+            <div class="dish-card" style="background-image: url('https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=1200&q=80')">
+                <div class="dish-info">
+                    <div class="dish-details">
+                        <div class="dish-name">Lobster Roll</div>
+                        <div class="dish-price">$68,000 COP</div>
+                    </div>
+                    <div class="dish-arrow">→</div>
+                </div>
+            </div>
+            <div class="dish-card" style="background-image: url('https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=1200&q=80')">
+                <div class="dish-info">
+                    <div class="dish-details">
+                        <div class="dish-name">Mac & Cheese Trufado</div>
+                        <div class="dish-price">$45,000 COP</div>
+                    </div>
+                    <div class="dish-arrow">→</div>
+                </div>
+            </div>
+            <div class="dish-card" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200&q=80')">
+                <div class="dish-info">
+                    <div class="dish-details">
+                        <div class="dish-name">NY Cheesecake</div>
+                        <div class="dish-price">$28,000 COP</div>
+                    </div>
+                    <div class="dish-arrow">→</div>
+                </div>
+            </div>
+            <div class="dish-card" style="background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1200&q=80')">
+                <div class="dish-info">
+                    <div class="dish-details">
+                        <div class="dish-name">Old Fashioned</div>
+                        <div class="dish-price">$32,000 COP</div>
+                    </div>
+                    <div class="dish-arrow">→</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Atmósfera -->
+    <section id="atmosfera">
+        <div class="carta-header">
+            <div class="section-label">03 / ATMÓSFERA</div>
+        </div>
+        <div class="slideshow-container">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=1600&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80')"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1600&q=80')"></div>
+            <div class="slide-nav prev" id="slidePrev">‹</div>
+            <div class="slide-nav next" id="slideNext">›</div>
+        </div>
+        <div class="slide-counter" id="slideCounter">01 / 04</div>
+    </section>
+
+    <!-- Section 5: Reservas -->
+    <section id="reservas">
+        <div class="reservas-label">04 / RESERVAS</div>
+        <div class="reservas-lines"></div>
+        <div class="phone-number">+57 310 2445567</div>
+        <div class="reservas-lines"></div>
+        <div class="reservas-info">
+            <div class="whatsapp-info">
+                O escríbenos por WhatsApp
+                <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3.01 1.01 4.32L2 22l6.74-1.01A10 10 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.41 0-2.73-.35-3.88-.97l-.28-.15-2.89.43.44-2.89-.15-.27C4.35 14.73 4 13.41 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/>
+                </svg>
+            </div>
+            <div class="hours">Miércoles a Domingo · 12pm – 11pm</div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-btn" id="whatsappBtn">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3.01 1.01 4.32L2 22l6.74-1.01A10 10 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.41 0-2.73-.35-3.88-.97l-.28-.15-2.89.43.44-2.89-.15-.27C4.35 14.73 4 13.41 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <script>
+        // ===== NAVIGATION MENU =====
+        const menuTrigger = document.getElementById('menuTrigger');
+        const navOverlay = document.getElementById('navOverlay');
+        const navClose = document.getElementById('navClose');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        menuTrigger.addEventListener('click', () => {
+            navOverlay.classList.add('active');
+            menuTrigger.classList.add('open');
+        });
+
+        navClose.addEventListener('click', () => {
+            navOverlay.classList.remove('active');
+            menuTrigger.classList.remove('open');
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                const section = document.getElementById(target);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                    navOverlay.classList.remove('active');
+                    menuTrigger.classList.remove('open');
+                }
+            });
+        });
+
+        // ===== CARTA: HORIZONTAL SCROLL & PROGRESS BAR =====
+        const scrollContainer = document.getElementById('scrollContainer');
+        const progressBar = document.getElementById('progressBar');
+        const scrollHint = document.getElementById('scrollHint');
+        let scrollInitiated = false;
+
+        scrollContainer.addEventListener('scroll', () => {
+            if (!scrollInitiated) {
+                scrollInitiated = true;
+                scrollHint.classList.add('hidden');
+            }
+            const scrollWidth = scrollContainer.scrollWidth - scrollContainer.clientWidth;
+            const scrollLeft = scrollContainer.scrollLeft;
+            const progress = (scrollLeft / scrollWidth) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // Hide scroll hint after 3 seconds
+        setTimeout(() => {
+            if (!scrollInitiated) {
+                scrollHint.classList.add('hidden');
+            }
+        }, 3000);
+
+        // ===== ATMÓSFERA: IMAGE SLIDESHOW =====
+        const slides = document.querySelectorAll('.slide');
+        const slideCounter = document.getElementById('slideCounter');
+        const slidePrev = document.getElementById('slidePrev');
+        const slideNext = document.getElementById('slideNext');
+        let currentSlide = 0;
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                }
+            });
+            slideCounter.textContent = String(currentSlide + 1).padStart(2, '0') + ' / 04';
+        }
+
+        slidePrev.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlide();
+        });
+
+        slideNext.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlide();
+        });
+
+        // Auto-advance slides every 6 seconds
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlide();
+        }, 6000);
+
+        // ===== WHATSAPP BUTTON =====
+        document.getElementById('whatsappBtn').addEventListener('click', () => {
+            window.open('https://wa.me/573102445567', '_blank');
+        });
+
+        // ===== SCROLL TO TOP ON PAGE LOAD =====
+        window.addEventListener('load', () => {
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>

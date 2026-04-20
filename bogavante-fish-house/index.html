@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bogavante Fish House | Cevichería Premium en Bogotá</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-navy: #050d1a;
+            --ocean-blue: #0d3b5e;
+            --teal: #1a8c8c;
+            --gold: #d4a853;
+            --coral: #e07055;
+            --white: #f5f5f5;
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Lato', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background: var(--dark-navy);
+            color: var(--white);
+            font-family: var(--sans);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+
+        /* === HEADER / MONOGRAM === */
+        .monogram {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            cursor: pointer;
+            font-family: var(--serif);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--white);
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .monogram:hover {
+            opacity: 1;
+        }
+
+        /* === DOT NAVIGATION === */
+        .dot-nav {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(245, 245, 245, 0.4);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .dot:hover {
+            background: rgba(245, 245, 245, 0.7);
+        }
+
+        .dot.active {
+            background: var(--white);
+            width: 140px;
+        }
+
+        .dot-label {
+            position: absolute;
+            right: 25px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            opacity: 0;
+            white-space: nowrap;
+            text-transform: uppercase;
+            transition: opacity 0.3s ease;
+            color: var(--white);
+        }
+
+        .dot.active .dot-label {
+            opacity: 1;
+        }
+
+        /* === SECTIONS === */
+        section {
+            width: 100%;
+            height: 100vh;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* === SECTION 1: THE REVEAL === */
+        #section-1 {
+            background: var(--dark-navy);
+            position: relative;
+            flex-direction: column;
+        }
+
+        .reveal-content {
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards 0.8s;
+        }
+
+        .reveal-title {
+            font-family: var(--serif);
+            font-size: clamp(60px, 10vw, 140px);
+            font-weight: 700;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .letter {
+            display: inline-block;
+            opacity: 0;
+            animation: letterFade 0.5s ease forwards;
+        }
+
+        @keyframes letterFade {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .reveal-subtitle {
+            font-family: var(--serif);
+            font-size: clamp(12px, 2vw, 18px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .reveal-tagline {
+            font-family: var(--serif);
+            font-size: clamp(18px, 3vw, 32px);
+            font-style: italic;
+            color: var(--teal);
+            margin-bottom: 80px;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.8s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 2.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .scroll-text {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .wave-svg {
+            width: 60px;
+            height: 40px;
+        }
+
+        .wave-path {
+            fill: none;
+            stroke: var(--teal);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* === SECTION 2: THE PLACE === */
+        #section-2 {
+            background-image: url('https://cdn.placejoys.com/15924-oy-photo-1.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+        }
+
+        #section-2::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(5, 13, 26, 0) 0%, rgba(5, 13, 26, 0.7) 40%, rgba(5, 13, 26, 0.95) 100%);
+            z-index: 2;
+        }
+
+        .place-info {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            z-index: 3;
+            font-family: var(--sans);
+        }
+
+        .place-address {
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--gold);
+        }
+
+        .place-hours {
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            color: var(--white);
+            opacity: 0.8;
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            z-index: 3;
+            text-align: right;
+            background: rgba(5, 13, 26, 0.7);
+            padding: 12px 16px;
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rating-stars {
+            font-size: 20px;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .rating-text {
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            color: var(--white);
+        }
+
+        /* === SECTION 3: LA HISTORIA === */
+        #section-3 {
+            background: var(--dark-navy);
+            align-items: stretch;
+            gap: 0;
+            position: relative;
+        }
+
+        .history-split {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .history-left {
+            flex: 0 0 45%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px;
+            background: #0a1220;
+            position: relative;
+        }
+
+        .history-divider {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2px;
+            height: 60%;
+            background: var(--gold);
+            opacity: 0;
+            animation: drawLine 1.2s ease 0.4s forwards;
+        }
+
+        @keyframes drawLine {
+            from {
+                height: 0;
+                opacity: 0;
+            }
+            to {
+                height: 60%;
+                opacity: 0.6;
+            }
+        }
+
+        .history-quote {
+            font-family: var(--serif);
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 600;
+            color: var(--teal);
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        .history-text {
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--white);
+            opacity: 0.85;
+            max-width: 90%;
+        }
+
+        .history-right {
+            flex: 0 0 55%;
+            background-image: url('https://cdn.placejoys.com/15924-oy-photo-2.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* === SECTION 4: DEL MAR A TU MESA === */
+        #section-4 {
+            background: var(--dark-navy);
+            flex-direction: column;
+            padding: 60px 40px;
+        }
+
+        .menu-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            padding: 30px 0;
+        }
+
+        .menu-title {
+            font-family: var(--serif);
+            font-size: 36px;
+            font-style: italic;
+            color: var(--teal);
+            letter-spacing: 2px;
+            font-weight: 400;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .menu-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+        }
+
+        .menu-item-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 4px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+        }
+
+        .menu-item-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .menu-item-name {
+            font-family: var(--serif);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .menu-item-price {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--gold);
+            margin-bottom: 6px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .menu-item-desc {
+            font-size: 12px;
+            color: var(--white);
+            opacity: 0.75;
+            line-height: 1.5;
+        }
+
+        .menu-footer {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .menu-link {
+            font-family: var(--serif);
+            font-size: 14px;
+            color: var(--teal);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            font-weight: 600;
+        }
+
+        .menu-link:hover {
+            color: var(--gold);
+        }
+
+        /* === SECTION 5: LA EXPERIENCIA === */
+        #section-5 {
+            background: var(--dark-navy);
+            flex-direction: column;
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .experience-title {
+            font-family: var(--serif);
+            font-size: 48px;
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 4px;
+            background: var(--ocean-blue);
+            cursor: grab;
+        }
+
+        .gallery-container.grabbing {
+            cursor: grabbing;
+        }
+
+        .gallery-scroll {
+            display: flex;
+            height: 100%;
+            gap: 0;
+            transition: transform 0.05s linear;
+        }
+
+        .gallery-photo {
+            width: 400px;
+            height: 100%;
+            flex-shrink: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.2s ease;
+        }
+
+        .gallery-photo:hover {
+            transform: scale(1.02);
+        }
+
+        /* === SECTION 6: RESERVA === */
+        #section-6 {
+            background: linear-gradient(135deg, #050d1a 0%, #0d3b5e 100%);
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        .wave-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            z-index: 1;
+        }
+
+        .wave-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            opacity: 0.3;
+            stroke: var(--teal);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .reserve-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .social-proof {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .proof-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .proof-number {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .proof-label {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--white);
+            opacity: 0.7;
+        }
+
+        .reserve-cta {
+            margin-bottom: 30px;
+        }
+
+        .cta-title {
+            font-family: var(--serif);
+            font-size: 36px;
+            color: var(--white);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .phone-link {
+            display: inline-block;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+
+        .phone-link:hover {
+            color: var(--coral);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--teal);
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(245, 245, 245, 0.1);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        /* === FLOATING WHATSAPP BUTTON === */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .dot-nav {
+                right: 15px;
+                gap: 12px;
+            }
+
+            .dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .dot.active {
+                width: 100px;
+            }
+
+            .dot-label {
+                font-size: 9px;
+                right: 18px;
+            }
+
+            .monogram {
+                font-size: 14px;
+                top: 15px;
+                left: 15px;
+            }
+
+            .history-split {
+                flex-direction: column;
+            }
+
+            .history-left {
+                flex: 0 0 50%;
+                padding: 40px 30px;
+            }
+
+            .history-right {
+                flex: 0 0 50%;
+            }
+
+            .history-divider {
+                height: 2px;
+                width: 60%;
+                right: -15%;
+                top: auto;
+                bottom: 0;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-proof {
+                gap: 30px;
+            }
+
+            .gallery-photo {
+                width: 300px;
+            }
+
+            .whatsapp-button {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+
+            .reveal-title {
+                font-size: 50px;
+            }
+
+            .place-info, .rating-badge {
+                font-size: 12px;
+            }
+
+            #section-4 {
+                padding: 40px 20px;
+            }
+
+            .menu-container {
+                max-width: 100%;
+            }
+
+            .experience-title {
+                font-size: 32px;
+            }
+
+            .cta-title {
+                font-size: 28px;
+            }
+
+            .phone-link {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MONOGRAM -->
+    <div class="monogram" id="monogram">BFH</div>
+
+    <!-- DOT NAVIGATION -->
+    <div class="dot-nav" id="dotNav">
+        <div class="dot active" data-section="1">
+            <span class="dot-label">El Reveal</span>
+        </div>
+        <div class="dot" data-section="2">
+            <span class="dot-label">El Lugar</span>
+        </div>
+        <div class="dot" data-section="3">
+            <span class="dot-label">Historia</span>
+        </div>
+        <div class="dot" data-section="4">
+            <span class="dot-label">Menú</span>
+        </div>
+        <div class="dot" data-section="5">
+            <span class="dot-label">Experiencia</span>
+        </div>
+        <div class="dot" data-section="6">
+            <span class="dot-label">Reserva</span>
+        </div>
+    </div>
+
+    <!-- SECTION 1: THE REVEAL -->
+    <section id="section-1">
+        <div class="reveal-content">
+            <h1 class="reveal-title" id="revealTitle">BOGAVANTE</h1>
+            <p class="reveal-subtitle">Fish House</p>
+            <p class="reveal-tagline">Un pedacito del Pacífico en tierra firme</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg class="wave-svg" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+                <path class="wave-path" d="M 10 20 Q 15 10 20 20 T 40 20"/>
+                <path class="wave-path" d="M 10 25 Q 15 15 20 25 T 40 25"/>
+            </svg>
+            <p class="scroll-text">Scroll</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE PLACE -->
+    <section id="section-2">
+        <div class="rating-badge">
+            <div class="rating-stars">★ 4.3</div>
+            <div class="rating-text">1,818 reseñas</div>
+        </div>
+        <div class="place-info">
+            <div class="place-address">Cl. 106 #18a-37 · Bogotá</div>
+            <div class="place-hours">Abierto Mar–Dom, 12pm–10pm</div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: LA HISTORIA -->
+    <section id="section-3">
+        <div class="history-split">
+            <div class="history-left">
+                <div class="history-divider"></div>
+                <p class="history-quote">Traemos el mar a tierra firme</p>
+                <p class="history-text">Bogavante Fish House es más que un restaurante. Es un viaje gastronómico a los puertos de Colombia, donde cada plato cuenta historias del océano Pacífico. Con ingredientes frescos del día y técnicas ancestrales, creamos experiencias que despiertan los sentidos.</p>
+            </div>
+            <div class="history-right"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: DEL MAR A TU MESA -->
+    <section id="section-4">
+        <div class="menu-container">
+            <div class="menu-header">
+                <p class="menu-title">Del Mar a Tu Mesa</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-3.jpg')"></div>
+                    <div class="menu-item-content">
+                        <div>
+                            <p class="menu-item-name">Ceviche del Pacífico</p>
+                            <p class="menu-item-price">$48,000</p>
+                        </div>
+                        <p class="menu-item-desc">Robalo fresco marinado en limón con cebolla roja y cilantro.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-4.jpg')"></div>
+                    <div class="menu-item-content">
+                        <div>
+                            <p class="menu-item-name">Arroz con Mariscos</p>
+                            <p class="menu-item-price">$65,000</p>
+                        </div>
+                        <p class="menu-item-desc">Arroz integral con camarones, camarones y almejas.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-6.jpg')"></div>
+                    <div class="menu-item-content">
+                        <div>
+                            <p class="menu-item-name">Cazuela de Mariscos</p>
+                            <p class="menu-item-price">$72,000</p>
+                        </div>
+                        <p class="menu-item-desc">Mix de mariscos en salsa de tomate y ajó blanco.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-9.jpg')"></div>
+                    <div class="menu-item-content">
+                        <div>
+                            <p class="menu-item-name">Langostinos al Ajillo</p>
+                            <p class="menu-item-price">$58,000</p>
+                        </div>
+                        <p class="menu-item-desc">Langostinos grandes salteados en ajo, perejil y limón.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-10.jpg')"></div>
+                    <div class="menu-item-content">
+                        <div>
+                            <p class="menu-item-name">Pulpo a la Parrilla</p>
+                            <p class="menu-item-price">$68,000</p>
+                        </div>
+                        <p class="menu-item-desc">Pulpo tierno a la parrilla con reducción de vino tinto.</p>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-1.jpg')"></div>
+                    <div class="menu-item-content">
+                        <div>
+                            <p class="menu-item-name">Filete de Robalo</p>
+                            <p class="menu-item-price">$55,000</p>
+                        </div>
+                        <p class="menu-item-desc">Filete fresco con salsa de maíz y verduras de temporada.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-footer">
+                <a href="#" class="menu-link">Ver carta completa →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: LA EXPERIENCIA -->
+    <section id="section-5">
+        <h2 class="experience-title">La Experiencia</h2>
+        <div class="gallery-container" id="galleryContainer">
+            <div class="gallery-scroll" id="galleryScroll">
+                <div class="gallery-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-1.jpg')"></div>
+                <div class="gallery-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-2.jpg')"></div>
+                <div class="gallery-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-3.jpg')"></div>
+                <div class="gallery-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-4.jpg')"></div>
+                <div class="gallery-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-6.jpg')"></div>
+                <div class="gallery-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-9.jpg')"></div>
+                <div class="gallery-photo" style="background-image: url('https://cdn.placejoys.com/15924-oy-photo-10.jpg')"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: RESERVA -->
+    <section id="section-6">
+        <svg class="wave-background" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <path class="wave-bg" d="M0,100 Q300,50 600,100 T1200,100 L1200,0 L0,0 Z" style="animation: wave 6s ease-in-out infinite;"/>
+            <path class="wave-bg" d="M0,110 Q300,60 600,110 T1200,110 L1200,0 L0,0 Z" style="animation: wave 7s ease-in-out infinite 0.5s;"/>
+            <path class="wave-bg" d="M0,120 Q300,70 600,120 T1200,120 L1200,0 L0,0 Z" style="animation: wave 8s ease-in-out infinite 1s;"/>
+        </svg>
+
+        <div class="reserve-content">
+            <div class="social-proof">
+                <div class="proof-item">
+                    <div class="proof-number">57K</div>
+                    <div class="proof-label">Seguidores</div>
+                </div>
+                <div class="proof-item">
+                    <div class="proof-number">4.3</div>
+                    <div class="proof-label">TripAdvisor</div>
+                </div>
+                <div class="proof-item">
+                    <div class="proof-number">1,818</div>
+                    <div class="proof-label">Reseñas</div>
+                </div>
+            </div>
+
+            <div class="reserve-cta">
+                <h2 class="cta-title">Reserva tu Mesa</h2>
+                <a href="tel:+573158251545" class="phone-link">+57 315 825 15 45</a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://wa.me/573158251545" class="social-link">
+                    <span class="social-icon">💬</span>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://instagram.com/bogavante.rest" target="_blank" class="social-link">
+                    <span class="social-icon">📷</span>
+                    <span>@bogavante.rest</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/573158251545" class="whatsapp-button" title="Contacta por WhatsApp">💬</a>
+
+    <style>
+        @keyframes wave {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(50px);
+            }
+        }
+    </style>
+
+    <script>
+        // === LETTER-BY-LETTER ANIMATION ===
+        function animateLetters() {
+            const titleElement = document.getElementById('revealTitle');
+            const text = titleElement.textContent;
+            titleElement.innerHTML = '';
+
+            text.split('').forEach((letter, index) => {
+                const span = document.createElement('span');
+                span.className = 'letter';
+                span.textContent = letter;
+                span.style.animationDelay = (index * 0.08) + 's';
+                titleElement.appendChild(span);
+            });
+        }
+
+        // === DOT NAVIGATION ===
+        const dots = document.querySelectorAll('.dot');
+        const sections = document.querySelectorAll('section');
+
+        // Intersection Observer for active dot
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionIndex = Array.from(sections).indexOf(entry.target);
+                    updateActiveDot(sectionIndex);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        function updateActiveDot(index) {
+            dots.forEach(dot => dot.classList.remove('active'));
+            if (dots[index]) {
+                dots[index].classList.add('active');
+            }
+        }
+
+        // Dot click navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                sections[index].scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // === MONOGRAM SCROLL TO TOP ===
+        document.getElementById('monogram').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // === GALLERY DRAG ===
+        const galleryContainer = document.getElementById('galleryContainer');
+        const galleryScroll = document.getElementById('galleryScroll');
+        let isGrabbing = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        galleryContainer.addEventListener('mousedown', (e) => {
+            isGrabbing = true;
+            galleryContainer.classList.add('grabbing');
+            startX = e.pageX - galleryContainer.offsetLeft;
+            scrollLeft = galleryScroll.scrollLeft;
+        });
+
+        galleryContainer.addEventListener('mouseleave', () => {
+            isGrabbing = false;
+            galleryContainer.classList.remove('grabbing');
+        });
+
+        galleryContainer.addEventListener('mouseup', () => {
+            isGrabbing = false;
+            galleryContainer.classList.remove('grabbing');
+        });
+
+        galleryContainer.addEventListener('mousemove', (e) => {
+            if (!isGrabbing) return;
+            e.preventDefault();
+            const x = e.pageX - galleryContainer.offsetLeft;
+            const walk = (x - startX) * 1.5;
+            galleryScroll.scrollLeft = scrollLeft - walk;
+        });
+
+        // Touch support for gallery
+        galleryContainer.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX - galleryContainer.offsetLeft;
+            scrollLeft = galleryScroll.scrollLeft;
+        });
+
+        galleryContainer.addEventListener('touchmove', (e) => {
+            const x = e.touches[0].clientX - galleryContainer.offsetLeft;
+            const walk = (x - startX) * 1.5;
+            galleryScroll.scrollLeft = scrollLeft - walk;
+        });
+
+        // === INIT ===
+        window.addEventListener('load', () => {
+            animateLetters();
+        });
+
+        // Initialize immediately if DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', animateLetters);
+        } else {
+            animateLetters();
+        }
+    </script>
+</body>
+</html>

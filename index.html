@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrian | Desarrollo Web Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #e5e5e5; min-height: 100vh; }
+
+  .hero {
+    min-height: 50vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 60px 24px; text-align: center;
+    background: radial-gradient(ellipse at top, #1a1a2e 0%, #0a0a0a 70%);
+  }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(32px, 6vw, 56px); color: #fff; margin-bottom: 12px; letter-spacing: -1px; }
+  .hero p { font-size: 16px; color: #888; max-width: 500px; line-height: 1.6; }
+  .hero .tag { display: inline-block; margin-top: 20px; padding: 6px 16px; border: 1px solid #333; border-radius: 99px; font-size: 12px; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
+
+  .grid-section { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+  .grid-section h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 3px; color: #555; margin-bottom: 32px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+  .card {
+    position: relative; border-radius: 16px; overflow: hidden;
+    background: #141414; border: 1px solid #222; transition: all 0.4s ease;
+  }
+  .card:hover { border-color: #444; transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+  .card-visual {
+    height: 200px; position: relative; overflow: hidden;
+  }
+  .card-visual::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, #141414 0%, transparent 60%);
+  }
+  .card:nth-child(1) .card-visual { background: linear-gradient(135deg, #3d2817, #1a1410, #d4af37); }
+  .card:nth-child(2) .card-visual { background: linear-gradient(135deg, #0a1628, #0d7377, #d4a853); }
+  .card:nth-child(3) .card-visual { background: linear-gradient(135deg, #8B1A1A, #1a1a1a, #c9a84c); }
+
+  .card-body { padding: 24px; }
+  .card-body h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: #fff; margin-bottom: 6px; }
+  .card-body .type { font-size: 13px; color: #666; margin-bottom: 14px; }
+  .card-body p { font-size: 14px; color: #999; line-height: 1.6; margin-bottom: 20px; }
+
+  .card-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px; background: #fff; color: #000;
+    text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  .card-link:hover { background: #e5e5e5; }
+  .card-link svg { width: 14px; height: 14px; transition: transform 0.3s; }
+  .card-link:hover svg { transform: translateX(3px); }
+
+  .footer {
+    text-align: center; padding: 40px 24px; border-top: 1px solid #1a1a1a;
+    font-size: 12px; color: #444;
+  }
+  .footer a { color: #666; text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Adrian Dev</h1>
+    <p>Desarrollo web profesional para negocios que quieren destacar. Cada proyecto es una experiencia digital unica.</p>
+    <span class="tag">Portafolio de Prototipos</span>
+  </div>
+
+  <div class="grid-section">
+    <h2>Proyectos</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-visual"></div>
+        <div class="card-body">
+          <h3>Anthorsha Kaffe</h3>
+          <div class="type">Cafe de Especialidad &middot; Bogota</div>
+          <p>Landing page para cafe de especialidad con coworking y espacio pet-friendly en Puente Aranda. Diseno calido y sofisticado.</p>
+          <a href="/anthorsha-kaffe" class="card-link">
+            Ver Prototipo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-visual"></div>
+        <div class="card-body">
+          <h3>Bogavante Fish House</h3>
+          <div class="type">Restaurante de Mariscos &middot; Bogota</div>
+          <p>Sitio web premium para restaurante de cocina costera con 57K seguidores en Instagram. Estetica oceanica y reservas integradas.</p>
+          <a href="/bogavante" class="card-link">
+            Ver Prototipo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-visual"></div>
+        <div class="card-body">
+          <h3>The Red Turtle</h3>
+          <div class="type">Restaurante de Concepto &middot; Bogota</div>
+          <p>Web cinematica para restaurante de cocina americana reimaginada. Diseno retro-moderno con personalidad unica.</p>
+          <a href="/red-turtle" class="card-link">
+            Ver Prototipo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Adrian &middot; Desarrollador Web Freelance &middot; Colombia</p>
+    <p style="margin-top: 8px;"><a href="mailto:jgarciag@ises.com.co">jgarciag@ises.com.co</a></p>
+  </div>
+</body>
+</html>

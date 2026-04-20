@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSH Salón de Belleza - Barcelona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5DC;
+            color: #000000;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           HERO / OPENING SECTION
+           ============================================ */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #F5F5DC;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1576091160550-112569c2920a?w=1200&q=20');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(80px, 12vw, 180px);
+            letter-spacing: 0.5em;
+            color: #D4AF37;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInScale 1.2s ease-out;
+        }
+
+        .hero-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: #D4AF37;
+            font-weight: 300;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            animation: fadeIn 1.5s ease-out 0.3s backwards;
+        }
+
+        .gold-line {
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #D4AF37, transparent);
+            margin: 40px auto;
+            animation: expandLine 1.2s ease-out 0.6s forwards;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes expandLine {
+            from {
+                width: 0;
+            }
+            to {
+                width: 60px;
+            }
+        }
+
+        /* Floating Gold Particles */
+        .particles-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle at 30% 30%, #FFE5B4, #D4AF37);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) {
+            left: 15%;
+            top: 20%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            left: 80%;
+            top: 30%;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(3) {
+            left: 25%;
+            top: 60%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(4) {
+            left: 85%;
+            top: 70%;
+            animation-delay: 1.5s;
+        }
+
+        .particle:nth-child(5) {
+            left: 50%;
+            top: 10%;
+            animation-delay: 2.5s;
+        }
+
+        .particle:nth-child(6) {
+            left: 70%;
+            top: 50%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translateY(-50px) translateX(20px);
+                opacity: 0.8;
+            }
+        }
+
+        /* ============================================
+           PHILOSOPHY SECTION
+           ============================================ */
+        .philosophy {
+            min-height: 100vh;
+            padding: 120px 80px;
+            background-color: #F5F5DC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .philosophy-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .philosophy-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .philosophy-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 36px;
+            line-height: 1.4;
+            color: #000000;
+            margin-bottom: 40px;
+            padding-left: 30px;
+            border-left: 3px solid #D4AF37;
+            opacity: 0;
+            animation: slideInLeft 0.8s ease-out forwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .philosophy-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            opacity: 0;
+            animation: slideInRight 0.8s ease-out 0.2s forwards;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .philosophy-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 8px solid #D4AF37;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        /* ============================================
+           SERVICES SECTION - GLASSMORPHISM
+           ============================================ */
+        .services {
+            padding: 120px 80px;
+            background: linear-gradient(135deg, #F5F5DC 0%, #FEFEFE 100%);
+        }
+
+        .services-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #000000;
+            text-align: center;
+            margin-bottom: 80px;
+            font-style: italic;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 16px;
+            text-align: center;
+            opacity: 0;
+            animation: floatUp 0.8s ease-out forwards;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0s; }
+        .service-card:nth-child(2) { animation-delay: 0.15s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.45s; }
+        .service-card:nth-child(5) { animation-delay: 0.6s; }
+        .service-card:nth-child(6) { animation-delay: 0.75s; }
+
+        @keyframes floatUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: #D4AF37;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: #D4AF37;
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .service-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #000000;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .service-description {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           GALLERY SECTION - HORIZONTAL SCROLL
+           ============================================ */
+        .gallery {
+            padding: 120px 0;
+            background-color: #FEFEFE;
+            overflow: hidden;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #000000;
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 0 80px;
+            font-style: italic;
+        }
+
+        .gallery-container {
+            display: flex;
+            overflow-x: scroll;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            gap: 20px;
+            padding: 0 40px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .gallery-container::-webkit-scrollbar-track {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .gallery-container::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 3px;
+        }
+
+        .gallery-item {
+            flex: 0 0 85vw;
+            scroll-snap-align: start;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 80px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #D4AF37;
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        /* ============================================
+           TESTIMONIALS SECTION
+           ============================================ */
+        .testimonials {
+            padding: 120px 80px;
+            background: linear-gradient(135deg, #FEFEFE 0%, #F5F5DC 100%);
+            text-align: center;
+        }
+
+        .testimonials-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #000000;
+            margin-bottom: 80px;
+            font-style: italic;
+        }
+
+        .testimonial-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            height: 300px;
+        }
+
+        .testimonial {
+            position: absolute;
+            width: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+
+        .testimonial.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @keyframes fadeInTestimonial {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .testimonial-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-style: italic;
+            color: #000000;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .testimonial-quote-mark {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 20px;
+            opacity: 0.3;
+        }
+
+        .testimonial-quote-mark svg {
+            width: 100%;
+            height: 100%;
+            stroke: #D4AF37;
+            fill: #D4AF37;
+        }
+
+        .testimonial-author {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #666666;
+            text-transform: uppercase;
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 50px;
+        }
+
+        .testimonial-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-dot.active {
+            background: #D4AF37;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        /* ============================================
+           CTA / RESERVATION SECTION
+           ============================================ */
+        .cta {
+            background-color: #000000;
+            color: #D4AF37;
+            padding: 120px 80px;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-style: italic;
+            color: #D4AF37;
+            margin-bottom: 20px;
+        }
+
+        .cta-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #D4AF37;
+            margin-bottom: 50px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 50px;
+            border: 2px solid #D4AF37;
+            background: transparent;
+            color: #D4AF37;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-bottom: 60px;
+        }
+
+        .cta-button:hover {
+            background: #D4AF37;
+            color: #000000;
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-info {
+            margin-bottom: 20px;
+        }
+
+        .cta-phone {
+            font-size: 18px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .cta-address {
+            font-size: 14px;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+
+        .cta-instagram {
+            display: inline-block;
+        }
+
+        .cta-instagram a {
+            color: #D4AF37;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .cta-instagram a:hover {
+            border-bottom-color: #D4AF37;
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           SCROLL REVEAL ANIMATIONS
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            .philosophy {
+                padding: 60px 30px;
+            }
+
+            .philosophy-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .philosophy-quote {
+                font-size: 24px;
+            }
+
+            .services {
+                padding: 60px 30px;
+            }
+
+            .services-title {
+                font-size: 36px;
+                margin-bottom: 50px;
+            }
+
+            .services-grid {
+                gap: 25px;
+            }
+
+            .service-card {
+                padding: 30px;
+            }
+
+            .gallery {
+                padding: 60px 0;
+            }
+
+            .gallery-title {
+                font-size: 36px;
+                padding: 0 30px;
+            }
+
+            .gallery-item img {
+                height: 350px;
+            }
+
+            .testimonials {
+                padding: 60px 30px;
+            }
+
+            .testimonials-title {
+                font-size: 36px;
+                margin-bottom: 50px;
+            }
+
+            .testimonial-quote {
+                font-size: 20px;
+            }
+
+            .cta {
+                padding: 80px 30px;
+            }
+
+            .cta-title {
+                font-size: 40px;
+            }
+
+            .cta-subtitle {
+                font-size: 16px;
+            }
+
+            .hero-title {
+                font-size: clamp(50px, 15vw, 120px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: clamp(40px, 12vw, 80px);
+                letter-spacing: 0.3em;
+            }
+
+            .hero-subtitle {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .philosophy-quote {
+                font-size: 18px;
+                padding-left: 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-title {
+                font-size: 32px;
+            }
+
+            .testimonial-quote {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="particles-container">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="hero-content">
+        <h1 class="hero-title">POSH</h1>
+        <div class="gold-line"></div>
+        <p class="hero-subtitle">Salón de Belleza · Barcelona</p>
+    </div>
+</section>
+
+<!-- PHILOSOPHY SECTION -->
+<section class="philosophy reveal">
+    <div class="philosophy-container">
+        <div class="philosophy-text">
+            <blockquote class="philosophy-quote">
+                Donde cada detalle es una experiencia de lujo
+            </blockquote>
+        </div>
+        <div class="philosophy-image">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="POSH Luxury Salon">
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services reveal">
+    <h2 class="services-title">Nuestros Servicios</h2>
+    <div class="services-grid">
+        <!-- Coloración -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="25"/>
+                    <path d="M 30 10 L 45 45 L 15 45 Z"/>
+                </svg>
+            </div>
+            <h3 class="service-name">Coloración</h3>
+            <p class="service-description">Técnicas avanzadas de color con productos premium para un resultado luminoso y natural.</p>
+        </div>
+
+        <!-- Manicura Premium -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 60 60">
+                    <path d="M 15 45 Q 15 25 30 15 Q 45 25 45 45"/>
+                    <circle cx="25" cy="25" r="3"/>
+                    <circle cx="35" cy="20" r="3"/>
+                    <circle cx="40" cy="30" r="3"/>
+                </svg>
+            </div>
+            <h3 class="service-name">Manicura Premium</h3>
+            <p class="service-description">Cuidado completo de uñas con tratamientos exclusivos y acabados impecables.</p>
+        </div>
+
+        <!-- Extensiones de Pestañas -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="20"/>
+                    <line x1="20" y1="25" x2="15" y2="15"/>
+                    <line x1="30" y1="20" x2="30" y2="5"/>
+                    <line x1="40" y1="25" x2="45" y2="15"/>
+                </svg>
+            </div>
+            <h3 class="service-name">Extensiones de Pestañas</h3>
+            <p class="service-description">Volumen y largo perfecto con materiales de máxima calidad y durabilidad.</p>
+        </div>
+
+        <!-- Diseño de Cejas -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 60 60">
+                    <path d="M 15 20 Q 20 15 30 15 Q 40 15 45 20"/>
+                    <path d="M 15 30 Q 20 25 30 25 Q 40 25 45 30"/>
+                </svg>
+            </div>
+            <h3 class="service-name">Diseño de Cejas</h3>
+            <p class="service-description">Arquitectura facial personalizada que realza tu belleza natural.</p>
+        </div>
+
+        <!-- Masaje Relajante -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 60 60">
+                    <circle cx="30" cy="20" r="12"/>
+                    <path d="M 20 35 Q 20 32 30 32 Q 40 32 40 35 L 40 50 Q 30 55 20 50 Z"/>
+                </svg>
+            </div>
+            <h3 class="service-name">Masaje Relajante</h3>
+            <p class="service-description">Tratamientos spa que revigorizam cuerpo y mente en un ambiente sereno.</p>
+        </div>
+
+        <!-- Maquillaje Profesional -->
+        <div class="service-card">
+            <div class="service-icon">
+                <svg viewBox="0 0 60 60">
+                    <circle cx="30" cy="25" r="12"/>
+                    <ellipse cx="30" cy="45" rx="15" ry="8"/>
+                    <circle cx="23" cy="23" r="2" fill="#D4AF37"/>
+                    <circle cx="37" cy="23" r="2" fill="#D4AF37"/>
+                </svg>
+            </div>
+            <h3 class="service-name">Maquillaje Profesional</h3>
+            <p class="service-description">Arte de maquillaje para cualquier ocasión con técnicas expertas.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="gallery reveal">
+    <h2 class="gallery-title">Galería</h2>
+    <div class="gallery-container" id="galleryContainer">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=80" alt="POSH Salon Interior">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=80" alt="Premium Nail Service">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=80" alt="Hair Treatment">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=900&q=80" alt="Beauty Service">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=900&q=80" alt="Luxury Salon Space">
+        </div>
+    </div>
+    <div class="gallery-dots">
+        <div class="dot active" onclick="setGalleryActive(0)"></div>
+        <div class="dot" onclick="setGalleryActive(1)"></div>
+        <div class="dot" onclick="setGalleryActive(2)"></div>
+        <div class="dot" onclick="setGalleryActive(3)"></div>
+        <div class="dot" onclick="setGalleryActive(4)"></div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section class="testimonials reveal">
+    <h2 class="testimonials-title">Lo Que Dicen Nuestros Clientes</h2>
+    <div class="testimonial-container">
+        <div class="testimonial active">
+            <div class="testimonial-quote-mark">
+                <svg viewBox="0 0 24 24">
+                    <path d="M 3 21 C 3 21 7 16 7 13 C 7 10 5 8 3 8 C 1 8 0 10 0 12 C 0 14 1 16 3 16 M 12 21 C 12 21 16 16 16 13 C 16 10 14 8 12 8 C 10 8 9 10 9 12 C 9 14 10 16 12 16"/>
+                </svg>
+            </div>
+            <p class="testimonial-quote">"Una experiencia de lujo absoluto. El equipo es excepcional y el cuidado del detalle es impresionante."</p>
+            <p class="testimonial-author">— María García, Barcelona</p>
+        </div>
+        <div class="testimonial">
+            <div class="testimonial-quote-mark">
+                <svg viewBox="0 0 24 24">
+                    <path d="M 3 21 C 3 21 7 16 7 13 C 7 10 5 8 3 8 C 1 8 0 10 0 12 C 0 14 1 16 3 16 M 12 21 C 12 21 16 16 16 13 C 16 10 14 8 12 8 C 10 8 9 10 9 12 C 9 14 10 16 12 16"/>
+                </svg>
+            </div>
+            <p class="testimonial-quote">"El mejor salón en el que he estado. Profesionalidad, elegancia y resultados perfectos."</p>
+            <p class="testimonial-author">— Sofía Martínez, Sarrià</p>
+        </div>
+        <div class="testimonial">
+            <div class="testimonial-quote-mark">
+                <svg viewBox="0 0 24 24">
+                    <path d="M 3 21 C 3 21 7 16 7 13 C 7 10 5 8 3 8 C 1 8 0 10 0 12 C 0 14 1 16 3 16 M 12 21 C 12 21 16 16 16 13 C 16 10 14 8 12 8 C 10 8 9 10 9 12 C 9 14 10 16 12 16"/>
+                </svg>
+            </div>
+            <p class="testimonial-quote">"POSH es sinónimo de sofisticación. Cada visita es un ritual de bienestar y belleza."</p>
+            <p class="testimonial-author">— Isabel López, Barcelona</p>
+        </div>
+    </div>
+    <div class="testimonial-dots">
+        <div class="testimonial-dot active" onclick="setTestimonialActive(0)"></div>
+        <div class="testimonial-dot" onclick="setTestimonialActive(1)"></div>
+        <div class="testimonial-dot" onclick="setTestimonialActive(2)"></div>
+    </div>
+</section>
+
+<!-- CTA / RESERVATION SECTION -->
+<section class="cta">
+    <h2 class="cta-title">Tu Momento POSH</h2>
+    <p class="cta-subtitle">Reserva Tu Experiencia</p>
+    <button class="cta-button" onclick="handleReservation()">Agendar Cita</button>
+    <div class="cta-info">
+        <div class="cta-phone">+34 932 XXX XXX</div>
+        <div class="cta-address">Passatge de Marimon 23, 08021 Barcelona</div>
+    </div>
+    <div class="cta-instagram">
+        <a href="https://instagram.com/posh.bcn" target="_blank">@posh.bcn</a>
+    </div>
+</section>
+
+<script>
+    // Scroll Reveal Animation with IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+    // Gallery Scroll Tracking
+    const galleryContainer = document.getElementById('galleryContainer');
+    const dots = document.querySelectorAll('.gallery-dots .dot');
+
+    galleryContainer.addEventListener('scroll', () => {
+        const scrollLeft = galleryContainer.scrollLeft;
+        const itemWidth = galleryContainer.offsetWidth * 0.85;
+        const currentIndex = Math.round(scrollLeft / itemWidth);
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+        });
+    });
+
+    function setGalleryActive(index) {
+        const itemWidth = galleryContainer.offsetWidth * 0.85;
+        galleryContainer.scrollLeft = itemWidth * index;
+    }
+
+    // Testimonial Rotation
+    const testimonials = document.querySelectorAll('.testimonial');
+    const testimonialDots = document.querySelectorAll('.testimonial-dot');
+    let currentTestimonial = 0;
+
+    function setTestimonialActive(index) {
+        testimonials.forEach(t => t.classList.remove('active'));
+        testimonialDots.forEach(d => d.classList.remove('active'));
+
+        testimonials[index].classList.add('active');
+        testimonialDots[index].classList.add('active');
+        currentTestimonial = index;
+    }
+
+    // Auto-rotate testimonials every 5 seconds
+    setInterval(() => {
+        currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+        setTestimonialActive(currentTestimonial);
+    }, 5000);
+
+    // Reservation Button Handler
+    function handleReservation() {
+        const phone = '+34932XXX000'; // Replace with actual number
+        const message = encodeURIComponent('Hola POSH, me gustaría agendar una cita para un servicio de belleza.');
+        window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    }
+
+    // Smooth scroll anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

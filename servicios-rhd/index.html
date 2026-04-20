@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios RHD - Reparación de Electrodomésticos en Barranquilla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue-primary: #2196F3;
+            --navy-dark: #0D1B2A;
+            --green-accent: #00C853;
+            --white-ice: #F8F9FA;
+            --text-dark: #212529;
+            --orange-alert: #FF6D00;
+            --blue-light: #E3F2FD;
+            --shadow-sm: 0 2px 8px rgba(13, 27, 42, 0.08);
+            --shadow-md: 0 4px 16px rgba(13, 27, 42, 0.12);
+            --shadow-lg: 0 12px 24px rgba(13, 27, 42, 0.16);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        button, .btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--blue-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-green {
+            background: var(--green-accent);
+            color: white;
+            gap: 0.75rem;
+        }
+
+        .btn-green:hover {
+            background: #00A842;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 200, 83, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--navy-dark);
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(0deg, transparent 24%, rgba(33, 150, 243, 0.05) 25%, rgba(33, 150, 243, 0.05) 26%, transparent 27%, transparent 74%, rgba(33, 150, 243, 0.05) 75%, rgba(33, 150, 243, 0.05) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(33, 150, 243, 0.05) 25%, rgba(33, 150, 243, 0.05) 26%, transparent 27%, transparent 74%, rgba(33, 150, 243, 0.05) 75%, rgba(33, 150, 243, 0.05) 76%, transparent 77%, transparent);
+            background-size: 80px 80px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=1200');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(33, 150, 243, 0.15);
+            border-radius: 100px;
+            border: 1px solid var(--blue-primary);
+        }
+
+        .verified-check {
+            width: 18px;
+            height: 18px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 5rem);
+            color: var(--blue-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: #E0E0E0;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--white-ice);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border-top: 4px solid var(--blue-primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-top-width: 6px;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1.5rem;
+            fill: var(--blue-primary);
+        }
+
+        .service-card h3 {
+            color: var(--navy-dark);
+            margin-bottom: 1rem;
+        }
+
+        .service-items {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .service-items span {
+            display: block;
+        }
+
+        /* Process Timeline Section */
+        .process {
+            background: white;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue-primary), var(--green-accent));
+            z-index: 0;
+        }
+
+        .timeline-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            animation: scaleIn 0.6s ease-out backwards;
+        }
+
+        .timeline-step:nth-child(1) { animation-delay: 0.2s; }
+        .timeline-step:nth-child(2) { animation-delay: 0.4s; }
+        .timeline-step:nth-child(3) { animation-delay: 0.6s; }
+        .timeline-step:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .timeline-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: var(--blue-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        }
+
+        .timeline-step h3 {
+            font-size: 1.1rem;
+            color: var(--navy-dark);
+        }
+
+        .timeline-step p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: var(--white-ice);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .portfolio-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+            group: portfolio;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: scale(1.02);
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 200, 83, 0.9), rgba(33, 150, 243, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Brand System Section */
+        .brand-system {
+            background: white;
+        }
+
+        .brand-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .brand-intro p {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .brand-colors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .color-swatch {
+            text-align: center;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+
+        .color-swatch:hover .color-box {
+            transform: translateY(-4px);
+        }
+
+        .color-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            color: var(--navy-dark);
+            font-size: 0.95rem;
+        }
+
+        .color-code {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 0.25rem;
+            font-family: monospace;
+        }
+
+        .brand-typography {
+            background: var(--white-ice);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 4rem;
+        }
+
+        .typography-sample {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .typography-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .type-space-grotesk {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            letter-spacing: -0.01em;
+        }
+
+        .type-inter {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .brand-badge-showcase {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--blue-light), white);
+            border-radius: 12px;
+            margin-bottom: 3rem;
+        }
+
+        .badge-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--blue-primary);
+            padding: 1rem 2rem;
+            border: 2px solid var(--blue-primary);
+            border-radius: 100px;
+            background: white;
+        }
+
+        /* Coverage Section */
+        .coverage {
+            background: linear-gradient(135deg, var(--blue-primary), #1976D2);
+            color: white;
+        }
+
+        .coverage-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .coverage h2 {
+            color: white;
+        }
+
+        .coverage-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--navy-dark);
+            color: white;
+        }
+
+        .contact h2 {
+            color: var(--blue-primary);
+            text-align: center;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--green-accent);
+        }
+
+        .contact-info h3 {
+            color: var(--blue-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #0A1117;
+            color: #999;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--blue-primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: var(--blue-primary);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--green-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(0, 200, 83, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+            animation: floatPulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(0, 200, 83, 0.6);
+        }
+
+        @keyframes floatPulse {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section {
+                padding: 3rem 0;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 0;
+            }
+
+            .timeline::before {
+                display: none;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-card {
+                height: 250px;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2.5rem !important;
+            }
+
+            .timeline-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                min-height: 80vh;
+                padding: 1rem 0;
+            }
+
+            .brand-colors {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .color-box {
+                height: 100px;
+            }
+
+            .button, .btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Placeholder -->
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg class="verified-check" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" fill="currentColor" stroke="currentColor" stroke-width="0.5"/>
+                </svg>
+                <span>Verificado en Instagram</span>
+            </div>
+            <h1>SERVICIOS RHD</h1>
+            <p class="hero-subtitle">Servicio técnico a domicilio en Barranquilla</p>
+            <div class="hero-ctas">
+                <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+                    SOLICITAR SERVICIO
+                </button>
+                <a href="https://wa.me/573001972367?text=Hola%20Servicios%20RHD%2C%20necesito%20reparaci%C3%B3n%20de%20electrodom%C3%A9sticos" target="_blank" class="btn btn-green">
+                    ☎️ WHATSAPP
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <h2>¿Qué necesitas reparar?</h2>
+            <div class="services-grid">
+                <!-- Washer -->
+                <div class="service-card reveal">
+                    <svg class="service-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 15h60c2.76 0 5 2.24 5 5v60c0 2.76-2.24 5-5 5H20c-2.76 0-5-2.24-5-5V20c0-2.76 2.24-5 5-5z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="50" r="25" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="35" r="3" fill="currentColor"/>
+                        <circle cx="50" cy="65" r="3" fill="currentColor"/>
+                        <circle cx="35" cy="50" r="3" fill="currentColor"/>
+                        <circle cx="65" cy="50" r="3" fill="currentColor"/>
+                        <path d="M25 25h50M25 75h50" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h3>Lavadoras</h3>
+                    <div class="service-items">
+                        <span>• No centrifuga</span>
+                        <span>• No desagua</span>
+                        <span>• No enciende</span>
+                        <span>• Hace ruido</span>
+                        <span>• Fugas de agua</span>
+                    </div>
+                </div>
+
+                <!-- Dryer -->
+                <div class="service-card reveal">
+                    <svg class="service-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 15h60c2.76 0 5 2.24 5 5v60c0 2.76-2.24 5-5 5H20c-2.76 0-5-2.24-5-5V20c0-2.76 2.24-5 5-5z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="50" r="20" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M45 35v30M50 30v40M55 35v30" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="75" cy="30" r="4" fill="currentColor"/>
+                    </svg>
+                    <h3>Secadoras</h3>
+                    <div class="service-items">
+                        <span>• No calienta</span>
+                        <span>• Tambor no gira</span>
+                        <span>• No enciende</span>
+                        <span>• Quema ropa</span>
+                        <span>• Ruido anormal</span>
+                    </div>
+                </div>
+
+                <!-- Refrigerator -->
+                <div class="service-card reveal">
+                    <svg class="service-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M25 15h25v70H25c-2.76 0-5-2.24-5-5V20c0-2.76 2.24-5 5-5z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M50 15h25c2.76 0 5 2.24 5 5v60c0 2.76-2.24 5-5 5H50V15z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M50 15v70M25 48h50" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="30" cy="25" r="2" fill="currentColor"/>
+                        <circle cx="70" cy="25" r="2" fill="currentColor"/>
+                    </svg>
+                    <h3>Neveras/Refrigeradores</h3>
+                    <div class="service-items">
+                        <span>• No enfría</span>
+                        <span>• Fugas de agua</span>
+                        <span>• Compresor ruidoso</span>
+                        <span>• Congelador defectuoso</span>
+                        <span>• No enciende</span>
+                    </div>
+                </div>
+
+                <!-- Stove -->
+                <div class="service-card reveal">
+                    <svg class="service-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 20h64c2 0 4 2 4 4v52c0 2-2 4-4 4H18c-2 0-4-2-4-4V24c0-2 2-4 4-4z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <circle cx="30" cy="35" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <circle cx="55" cy="35" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <circle cx="80" cy="35" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M25 50h50v20H25z" stroke="currentColor" stroke-width="2" fill="none"/>
+                        <path d="M35 55v10M50 55v10M65 55v10" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <h3>Estufas/Hornos</h3>
+                    <div class="service-items">
+                        <span>• Quemadores no encienden</span>
+                        <span>• Horno no calienta</span>
+                        <span>• Termostato defectuoso</span>
+                        <span>• Panel de control averiado</span>
+                        <span>• Fugas de gas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section class="section process" id="process">
+        <div class="container">
+            <h2 style="text-align: center;">¿Cómo funciona nuestro servicio?</h2>
+            <div class="timeline">
+                <div class="timeline-step">
+                    <div class="timeline-icon">📞</div>
+                    <h3>Contáctanos</h3>
+                    <p>Llama por WhatsApp o completa el formulario</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="timeline-icon">🔍</div>
+                    <h3>Diagnóstico</h3>
+                    <p>Realizamos inspección técnica completa</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="timeline-icon">🔧</div>
+                    <h3>Reparación</h3>
+                    <p>Reparamos con piezas originales de calidad</p>
+                </div>
+                <div class="timeline-step">
+                    <div class="timeline-icon">🛡️</div>
+                    <h3>Garantía</h3>
+                    <p>Todas nuestras reparaciones con garantía</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section portfolio" id="portfolio">
+        <div class="container">
+            <h2 style="text-align: center;">Nuestro Trabajo Habla</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card reveal">
+                    <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600" alt="Lavadora reparada">
+                    <div class="portfolio-overlay">Reparación Exitosa ✅</div>
+                </div>
+                <div class="portfolio-card reveal">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600" alt="Refrigerador reparado">
+                    <div class="portfolio-overlay">Reparación Exitosa ✅</div>
+                </div>
+                <div class="portfolio-card reveal">
+                    <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600" alt="Estufa reparada">
+                    <div class="portfolio-overlay">Reparación Exitosa ✅</div>
+                </div>
+                <div class="portfolio-card reveal">
+                    <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600" alt="Secadora reparada">
+                    <div class="portfolio-overlay">Reparación Exitosa ✅</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand System Section -->
+    <section class="section brand-system" id="brand">
+        <div class="container">
+            <div class="brand-intro">
+                <h2>Tu Nueva Identidad Digital</h2>
+                <p>Servicios RHD merece una marca visual que refleje confiabilidad, velocidad y profesionalismo técnico. Este es tu nuevo sistema de diseño.</p>
+            </div>
+
+            <!-- Colors -->
+            <h3 style="margin-bottom: 2rem;">Paleta de Colores</h3>
+            <div class="brand-colors">
+                <div class="color-swatch">
+                    <div class="color-box" style="background: #2196F3;"></div>
+                    <div class="color-name">Azul Primario</div>
+                    <div class="color-code">#2196F3</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: #0D1B2A;"></div>
+                    <div class="color-name">Marino Oscuro</div>
+                    <div class="color-code">#0D1B2A</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: #00C853;"></div>
+                    <div class="color-name">Verde Éxito</div>
+                    <div class="color-code">#00C853</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: #F8F9FA;"></div>
+                    <div class="color-name">Blanco Hielo</div>
+                    <div class="color-code">#F8F9FA</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: #212529;"></div>
+                    <div class="color-name">Texto Oscuro</div>
+                    <div class="color-code">#212529</div>
+                </div>
+                <div class="color-swatch">
+                    <div class="color-box" style="background: #FF6D00;"></div>
+                    <div class="color-name">Naranja Alerta</div>
+                    <div class="color-code">#FF6D00</div>
+                </div>
+            </div>
+
+            <!-- Typography -->
+            <h3 style="margin-bottom: 2rem; margin-top: 3rem;">Sistema Tipográfico</h3>
+            <div class="brand-typography">
+                <div class="typography-sample">
+                    <div class="typography-item">
+                        <h4>Space Grotesk (Títulos)</h4>
+                        <p class="type-space-grotesk">Moderno y Técnico</p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem; color: #999;">Usado para: Títulos, CTA, branding</p>
+                    </div>
+                    <div class="typography-item">
+                        <h4>Inter (Cuerpo)</h4>
+                        <p class="type-inter">Limpio y Legible</p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem; color: #999;">Usado para: Cuerpo de texto, descripciones</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badge -->
+            <div class="brand-badge-showcase">
+                <h3 style="margin-bottom: 1.5rem;">Tu Distintivo de Confiabilidad</h3>
+                <div class="badge-display">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                    </svg>
+                    Verificado en Instagram (4,400+ Seguidores)
+                </div>
+                <p style="margin-top: 1rem; color: #666; font-size: 0.95rem;">Este sello refuerza credibilidad y diferencia Servicios RHD de la competencia local.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section class="section coverage" id="coverage">
+        <div class="container">
+            <div class="coverage-content">
+                <h2>Cobertura en Barranquilla y Puerto Colombia</h2>
+                <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem;">Disponibles para atenderte en toda el área metropolitana con respuesta rápida y profesional.</p>
+            </div>
+            <div class="coverage-stats">
+                <div class="stat reveal">
+                    <div class="stat-number">4,400+</div>
+                    <div class="stat-label">Seguidores Verificados</div>
+                </div>
+                <div class="stat reveal">
+                    <div class="stat-number">< 15 min</div>
+                    <div class="stat-label">Tiempo de Respuesta</div>
+                </div>
+                <div class="stat reveal">
+                    <div class="stat-number">✓</div>
+                    <div class="stat-label" style="font-size: 1rem;">Cuenta Instagram Verificada</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2>¿Tu electrodoméstico necesita servicio?</h2>
+            <div class="contact-wrapper">
+                <div>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label>Tu Nombre</label>
+                            <input type="text" placeholder="Ej: Carlos García" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" placeholder="Ej: 300 123 4567" required>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Qué electrodoméstico?</label>
+                            <select required>
+                                <option value="">Selecciona un electrodoméstico</option>
+                                <option value="lavadora">Lavadora</option>
+                                <option value="secadora">Secadora</option>
+                                <option value="nevera">Nevera/Refrigerador</option>
+                                <option value="estufa">Estufa/Horno</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción del problema</label>
+                            <textarea placeholder="Cuéntanos qué está sucediendo..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Solicitar Diagnóstico</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-item">
+                        <div class="contact-label">WhatsApp (Muy Responsivo)</div>
+                        <div class="contact-value">
+                            <a href="https://wa.me/573001972367" target="_blank" style="color: var(--green-accent); text-decoration: none;">+57 300 197 2367</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Instagram</div>
+                        <div class="contact-value">
+                            <a href="https://instagram.com/servicios_rhd" target="_blank" style="color: var(--blue-primary); text-decoration: none;">@servicios_rhd ✓</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Threads</div>
+                        <div class="contact-value">
+                            <a href="https://threads.net/@servicios_rhd" target="_blank" style="color: var(--blue-primary); text-decoration: none;">@servicios_rhd</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Ubicación</div>
+                        <div class="contact-value">Barranquilla — Puerto Colombia</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">Horario</div>
+                        <div class="contact-value">Lunes a Domingo 7am - 8pm</div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="https://wa.me/573001972367" target="_blank" class="btn btn-green">WhatsApp</a>
+                        <a href="https://instagram.com/servicios_rhd" target="_blank" class="btn btn-instagram">Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Servicios RHD</h4>
+                    <p style="font-size: 0.9rem; color: #999;">Servicio técnico especializado en reparación, mantenimiento e instalación de electrodomésticos en Barranquilla.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <div class="footer-links">
+                        <a href="#services">Servicios</a>
+                        <a href="#process">Cómo Funciona</a>
+                        <a href="#portfolio">Trabajos</a>
+                        <a href="#contact">Contacto</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/servicios_rhd" target="_blank" class="social-icon" title="Instagram">📷</a>
+                        <a href="https://wa.me/573001972367" target="_blank" class="social-icon" title="WhatsApp">💬</a>
+                        <a href="https://threads.net/@servicios_rhd" target="_blank" class="social-icon" title="Threads">🧵</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Servicios RHD. Todos los derechos reservados. Diseñado para excelencia técnica.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">Prototipo de identidad digital — Freelance Developer Pitch</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/573001972367?text=Hola%20Servicios%20RHD%2C%20necesito%20ayuda%20con%20mis%20electrodom%C3%A9sticos" target="_blank" class="whatsapp-float" title="Contactar por WhatsApp">💬</a>
+
+    <script>
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+
+                if (elementTop < window.innerHeight && elementBottom > 0) {
+                    element.classList.add('active');
+                } else {
+                    element.classList.remove('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // Form Handling
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+
+            const nombre = form.querySelector('input[type="text"]').value;
+            const telefono = form.querySelector('input[type="tel"]').value;
+            const electrodomestico = form.querySelector('select').value;
+            const descripcion = form.querySelector('textarea').value;
+
+            const mensaje = `Hola Servicios RHD, me llamo ${nombre}. Necesito reparación de: ${electrodomestico}. Problema: ${descripcion}. Teléfono: ${telefono}`;
+
+            window.open(`https://wa.me/573001972367?text=${encodeURIComponent(mensaje)}`, '_blank');
+
+            form.reset();
+            alert('Serás redirigido a WhatsApp. ¡Gracias por tu confianza!');
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation to timeline on load
+        window.addEventListener('load', () => {
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>

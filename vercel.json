@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "adrian-prototipos-clientes",
+  "routes": [
+    { "src": "/anthorsha-kaffe(.*)", "dest": "/anthorsha-kaffe/index.html" },
+    { "src": "/bogavante(.*)", "dest": "/bogavante-fish-house/index.html" },
+    { "src": "/red-turtle(.*)", "dest": "/the-red-turtle/index.html" },
+    { "src": "/kapital(.*)", "dest": "/kapital-barber/index.html" },
+    { "src": "/posh(.*)", "dest": "/posh-salon/index.html" },
+    { "src": "/catair(.*)", "dest": "/catair-beauty/index.html" },
+    { "src": "/lubricantes-ceron(.*)", "dest": "/lubricantes-ceron/index.html" },
+    { "src": "/servicios-rhd(.*)", "dest": "/servicios-rhd/index.html" },
+    { "src": "/", "dest": "/index.html" }
+  ]
+}

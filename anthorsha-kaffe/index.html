@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anthorsha Kaffe — Un café para el alma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #faf8f4;
+            color: #1a1410;
+            line-height: 1.6;
+        }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 100vh;
+            background: #faf8f4;
+            border-right: 1px solid #e8e0d4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 0;
+            z-index: 1000;
+        }
+
+        .sidebar-logo {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            font-family: 'Playfair Display', serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1a1410;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e8e0d4;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #c8a96e;
+            transform: scale(1.3);
+        }
+
+        .nav-dot:hover {
+            background: #8b7355;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            margin-left: 60px;
+        }
+
+        /* SECTION: OPENING */
+        #opening {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 60px 80px;
+            overflow: hidden;
+        }
+
+        .opening-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .opening-year {
+            position: absolute;
+            top: 40px;
+            right: 80px;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #8b7355;
+        }
+
+        .opening-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 12vw, 140px);
+            font-weight: 700;
+            line-height: 0.95;
+            color: #1a1410;
+            max-width: 90%;
+            letter-spacing: -2px;
+        }
+
+        .opening-photo {
+            position: absolute;
+            width: 320px;
+            height: 400px;
+            object-fit: cover;
+            transform: rotate(-3deg);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-3deg);
+            opacity: 0;
+            animation: fadeInPhoto 1s ease-out 0.6s forwards;
+        }
+
+        @keyframes fadeInPhoto {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) rotate(-3deg) translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) rotate(-3deg) translateX(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 80px;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #8b7355;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.2s forwards;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 20px;
+            background: #8b7355;
+            margin-top: 8px;
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% {
+                transform: scaleY(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scaleY(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* SECTION: EDITORIAL CONCEPT */
+        #concept {
+            min-height: 100vh;
+            padding: 120px 80px;
+            display: grid;
+            grid-template-columns: 35% 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .concept-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .concept-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: #1a1410;
+            margin-bottom: 60px;
+        }
+
+        .concept-image {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            opacity: 0;
+            animation: slideInRight 1s ease-out forwards;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .concept-features {
+            grid-column: 1 / -1;
+            padding-top: 60px;
+            border-top: 1px solid #e8e0d4;
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .feature-icon {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #c8a96e;
+            text-transform: uppercase;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            color: #8b7355;
+            line-height: 1.5;
+        }
+
+        /* SECTION: MENU */
+        #menu {
+            min-height: 100vh;
+            padding: 120px 80px;
+            position: relative;
+        }
+
+        .menu-header {
+            display: flex;
+            align-items: baseline;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .menu-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            font-weight: 700;
+            color: #e8e0d4;
+            line-height: 0.8;
+        }
+
+        .menu-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8b7355;
+        }
+
+        .menu-list {
+            list-style: none;
+            max-width: 800px;
+        }
+
+        .menu-item {
+            padding: 24px 0;
+            border-bottom: 1px solid #e8e0d4;
+            display: grid;
+            grid-template-columns: 40px 1fr 100px;
+            gap: 20px;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-item:hover {
+            opacity: 0.7;
+        }
+
+        .menu-item-number {
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            color: #c8a96e;
+        }
+
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1410;
+        }
+
+        .menu-item-price {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            color: #8b7355;
+            text-align: right;
+        }
+
+        /* FLOATING MENU IMAGE */
+        .menu-hover-image {
+            position: fixed;
+            width: 300px;
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 2px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        /* SECTION: GALLERY */
+        #gallery {
+            padding: 120px 80px;
+        }
+
+        .gallery-columns {
+            column-count: 3;
+            column-gap: 40px;
+        }
+
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 40px;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:nth-child(2) img,
+        .gallery-item:nth-child(4) img {
+            transform: rotate(2deg);
+        }
+
+        .gallery-item:nth-child(3) img,
+        .gallery-item:nth-child(5) img {
+            transform: rotate(-2deg);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.02);
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+        }
+
+        /* SECTION: COWORKING */
+        #coworking {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coworking-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .coworking-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .coworking-content {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            padding: 80px;
+            z-index: 10;
+        }
+
+        .coworking-text {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .pet-badge {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #faf8f4;
+            color: #1a1410;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            right: 80px;
+            bottom: 80px;
+            transform: rotate(-15deg);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* SECTION: LOCATION & CONTACT */
+        #location {
+            min-height: 60vh;
+            padding: 120px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            border-top: 1px solid #e8e0d4;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .location-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .location-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c8a96e;
+        }
+
+        .location-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1a1410;
+        }
+
+        .location-contact {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .whatsapp-cta {
+            display: inline-block;
+            padding: 20px 40px;
+            border: 1px solid #1a1410;
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #1a1410;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        .whatsapp-cta:hover {
+            background: #1a1410;
+            color: #faf8f4;
+        }
+
+        footer {
+            padding: 40px 80px;
+            border-top: 1px solid #e8e0d4;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: #8b7355;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            letter-spacing: 1px;
+        }
+
+        .footer-credit {
+            font-size: 10px;
+            color: #c8a96e;
+        }
+
+        /* INTERSECTION OBSERVER ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .opening-title {
+                font-size: clamp(36px, 10vw, 80px);
+            }
+
+            .opening-photo {
+                width: 240px;
+                height: 300px;
+                right: 40px;
+            }
+
+            #opening {
+                padding: 60px 40px;
+            }
+
+            #concept {
+                grid-template-columns: 1fr;
+                padding: 80px 40px;
+            }
+
+            .concept-image {
+                height: 400px;
+            }
+
+            .concept-features {
+                grid-template-columns: 1fr;
+            }
+
+            #menu {
+                padding: 80px 40px;
+            }
+
+            #gallery {
+                padding: 80px 40px;
+            }
+
+            .gallery-columns {
+                column-count: 2;
+                column-gap: 30px;
+            }
+
+            #location {
+                grid-template-columns: 1fr;
+                padding: 80px 40px;
+                gap: 60px;
+            }
+
+            footer {
+                padding: 40px;
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: 60px;
+                flex-direction: row;
+                border-right: none;
+                border-bottom: 1px solid #e8e0d4;
+                padding: 0 20px;
+                justify-content: space-between;
+            }
+
+            .sidebar-logo {
+                writing-mode: horizontal-tb;
+                transform: none;
+                font-size: 13px;
+            }
+
+            .sidebar-nav {
+                flex-direction: row;
+                gap: 16px;
+            }
+
+            main {
+                margin-left: 0;
+                margin-top: 60px;
+            }
+
+            #opening {
+                padding: 40px 20px;
+                min-height: auto;
+                flex-direction: column;
+                padding-top: 100px;
+            }
+
+            .opening-year {
+                top: 80px;
+                right: 20px;
+                font-size: 10px;
+            }
+
+            .opening-title {
+                font-size: clamp(28px, 8vw, 48px);
+                max-width: 100%;
+                margin-bottom: 40px;
+            }
+
+            .opening-photo {
+                position: static;
+                width: 100%;
+                max-width: 280px;
+                height: 350px;
+                transform: rotate(-3deg);
+                margin: 40px 0;
+            }
+
+            .scroll-indicator {
+                left: 20px;
+            }
+
+            #concept {
+                grid-template-columns: 1fr;
+                padding: 60px 20px;
+                gap: 40px;
+            }
+
+            .concept-quote {
+                font-size: 22px;
+            }
+
+            .concept-image {
+                height: 300px;
+            }
+
+            #menu {
+                padding: 60px 20px;
+            }
+
+            .menu-header {
+                gap: 20px;
+                margin-bottom: 40px;
+            }
+
+            .menu-number {
+                font-size: 48px;
+            }
+
+            .menu-item {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .menu-item-price {
+                text-align: left;
+            }
+
+            #gallery {
+                padding: 60px 20px;
+            }
+
+            .gallery-columns {
+                column-count: 1;
+            }
+
+            .pet-badge {
+                width: 90px;
+                height: 90px;
+                font-size: 10px;
+                right: 20px;
+                bottom: 40px;
+            }
+
+            #coworking {
+                min-height: 60vh;
+            }
+
+            .coworking-content {
+                padding: 40px 20px;
+            }
+
+            #location {
+                padding: 60px 20px;
+                gap: 40px;
+            }
+
+            footer {
+                padding: 30px 20px;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">ANTHORSHA</div>
+        <nav class="sidebar-nav">
+            <div class="nav-dot active" data-section="opening"></div>
+            <div class="nav-dot" data-section="concept"></div>
+            <div class="nav-dot" data-section="menu"></div>
+            <div class="nav-dot" data-section="gallery"></div>
+            <div class="nav-dot" data-section="coworking"></div>
+            <div class="nav-dot" data-section="location"></div>
+        </nav>
+    </aside>
+
+    <!-- FLOATING MENU IMAGE -->
+    <div class="menu-hover-image" id="menuHoverImage"></div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- SECTION 1: OPENING -->
+        <section id="opening">
+            <div class="opening-container">
+                <div class="opening-year">EST. 2024</div>
+                <h1 class="opening-title">UN CAFE PARA EL ALMA</h1>
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&q=80" alt="Anthorsha Kaffe" class="opening-photo">
+                <div class="scroll-indicator">
+                    SCROLL
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EDITORIAL CONCEPT -->
+        <section id="concept">
+            <div class="concept-text">
+                <p class="concept-quote">Cafe de especialidad y postres artesanales. Un rincon para el alma en el corazon de Puente Aranda.</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=800&q=80" alt="Concepto editorial" class="concept-image">
+
+            <div class="concept-features">
+                <div class="feature">
+                    <div class="feature-icon">PET FRIENDLY</div>
+                    <p class="feature-text">Espacio acogedor para ti y tu mascota</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">FAMILY</div>
+                    <p class="feature-text">Ambiente perfecto para familias</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">COWORKING</div>
+                    <p class="feature-text">WiFi rapido y espacios productivos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: MENU -->
+        <section id="menu">
+            <div class="menu-header">
+                <div class="menu-number">02</div>
+                <div class="menu-title">Nuestra Carta</div>
+            </div>
+            <ul class="menu-list">
+                <li class="menu-item" data-image="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=400&q=80">
+                    <span class="menu-item-number">#01</span>
+                    <span class="menu-item-name">Espresso de Origen</span>
+                    <span class="menu-item-price">12.000 COP</span>
+                </li>
+                <li class="menu-item" data-image="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80">
+                    <span class="menu-item-number">#02</span>
+                    <span class="menu-item-name">Latte Artesanal</span>
+                    <span class="menu-item-price">15.000 COP</span>
+                </li>
+                <li class="menu-item" data-image="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80">
+                    <span class="menu-item-number">#03</span>
+                    <span class="menu-item-name">Cappuccino Clasico</span>
+                    <span class="menu-item-price">15.000 COP</span>
+                </li>
+                <li class="menu-item" data-image="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=80">
+                    <span class="menu-item-number">#04</span>
+                    <span class="menu-item-name">Cheesecake Artesanal</span>
+                    <span class="menu-item-price">18.000 COP</span>
+                </li>
+                <li class="menu-item" data-image="https://images.unsplash.com/photo-1555507036-ab1f4038024a?w=400&q=80">
+                    <span class="menu-item-number">#05</span>
+                    <span class="menu-item-name">Croissant de Almendras</span>
+                    <span class="menu-item-price">14.000 COP</span>
+                </li>
+                <li class="menu-item" data-image="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80">
+                    <span class="menu-item-number">#06</span>
+                    <span class="menu-item-name">Torta de Chocolate</span>
+                    <span class="menu-item-price">16.000 COP</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- SECTION 4: GALLERY -->
+        <section id="gallery">
+            <div class="gallery-columns">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&q=80" alt="Cafe">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt="Espacio">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="Ambiente">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80" alt="Detalle">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Postres">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: COWORKING -->
+        <section id="coworking">
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1600&q=80" alt="Coworking space" class="coworking-bg">
+            <div class="coworking-overlay"></div>
+            <div class="coworking-content">
+                <div class="coworking-text">ESPACIO · WIFI · COWORKING</div>
+            </div>
+            <div class="pet-badge">PET<br>FRIENDLY</div>
+        </section>
+
+        <!-- SECTION 6: LOCATION & CONTACT -->
+        <section id="location">
+            <div class="location-info">
+                <div class="location-group">
+                    <div class="location-label">Ubicacion</div>
+                    <div class="location-value">Puente Aranda, Bogota</div>
+                </div>
+                <div class="location-group">
+                    <div class="location-label">Horario</div>
+                    <div class="location-value">Lunes a domingo<br>7:00 AM - 8:00 PM</div>
+                </div>
+            </div>
+            <div class="location-contact">
+                <a href="https://wa.me/573001234567" target="_blank" class="whatsapp-cta">Reservar en WhatsApp</a>
+                <p style="font-family: 'DM Sans'; font-size: 14px; color: #8b7355; line-height: 1.6;">
+                    Contactanos directamente para reservas de grupo, eventos especiales o simplemente para una conversacion sobre cafe de especialidad.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-text">Anthorsha Kaffe · Puente Aranda, Bogota · Un cafe para el alma</div>
+        <div class="footer-credit">Diseno Editorial 2026</div>
+    </footer>
+
+    <script>
+        // SIDEBAR NAVIGATION - Active dot tracking
+        const sections = ['opening', 'concept', 'menu', 'gallery', 'coworking', 'location'];
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionIndex = sections.indexOf(entry.target.id);
+                    navDots.forEach((dot, index) => {
+                        dot.classList.toggle('active', index === sectionIndex);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(section => {
+            const el = document.getElementById(section);
+            if (el) observer.observe(el);
+        });
+
+        // SIDEBAR DOT CLICK NAVIGATION
+        navDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const section = document.getElementById(sections[index]);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // MENU HOVER IMAGE TRACKING
+        const menuItems = document.querySelectorAll('.menu-item');
+        const menuHoverImage = document.getElementById('menuHoverImage');
+
+        menuItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const imageUrl = item.getAttribute('data-image');
+                menuHoverImage.style.backgroundImage = `url('${imageUrl}')`;
+                menuHoverImage.style.opacity = '1';
+            });
+
+            item.addEventListener('mousemove', (e) => {
+                const x = e.clientX + 20;
+                const y = e.clientY - 190;
+                menuHoverImage.style.left = x + 'px';
+                menuHoverImage.style.top = y + 'px';
+            });
+
+            item.addEventListener('mouseleave', () => {
+                menuHoverImage.style.opacity = '0';
+            });
+        });
+
+        // REVEAL ANIMATIONS WITH INTERSECTION OBSERVER
+        const revealElements = document.querySelectorAll('#concept, #menu, #gallery, #coworking, #location');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => {
+            el.classList.add('reveal');
+            revealObserver.observe(el);
+        });
+    </script>
+
+</body>
+</html>
